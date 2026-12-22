@@ -12,6 +12,14 @@ built by `asciiverse/Makefile`. Every change to the game's own files is
 behind a define that upstream's makefiles do not set, so their builds are
 as before.
 
+No Windows build (looked at 2026-12-22, not tried on CI). Upstream's
+Windows build is the OpenGL window, not the terminal game; the terminal
+game's front end (`game_app.cpp`) is Unix throughout: about sixty
+termios, `ioctl`, `poll` and stdin/stdout calls for raw mode, the window
+size, key timing and the kitty keyboard protocol, and gamepads read from
+Linux's `/dev/input/js*`. A Windows console build would mean porting that
+front end, more than packaging.
+
 ## Imported
 
 - `asciiverse/quickjs/`: QuickJS-ng 0.17.0, the engine's source files
